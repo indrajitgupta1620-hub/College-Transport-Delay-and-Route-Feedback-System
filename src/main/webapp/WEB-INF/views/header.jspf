@@ -1,0 +1,44 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Bus Delay &amp; Route Analytics</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <span class="brand-title">College Bus Delay &amp; Route Analytics</span>
+            <span class="brand-sub">Transport Operations, 5+ Day Timing Comparison &amp; Weekly Reporting</span>
+        </div>
+        <nav class="nav-links">
+            <a href="${pageContext.request.contextPath}/dashboard"
+               class="${activeNav == 'dashboard' ? 'active' : ''}">Dashboard</a>
+            <a href="${pageContext.request.contextPath}/routes"
+               class="${activeNav == 'routes' ? 'active' : ''}">Buses &amp; Routes</a>
+            <a href="${pageContext.request.contextPath}/observations"
+               class="${activeNav == 'observations' ? 'active' : ''}">Delay Observations</a>
+            <a href="${pageContext.request.contextPath}/comparison"
+               class="${activeNav == 'comparison' ? 'active' : ''}">5-Day Comparison</a>
+            <a href="${pageContext.request.contextPath}/feedback"
+               class="${activeNav == 'feedback' ? 'active' : ''}">Student Feedback</a>
+            <a href="${pageContext.request.contextPath}/reports"
+               class="${activeNav == 'reports' ? 'active' : ''}">Weekly Report</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <c:if test="${not empty flashMessage}">
+        <div class="alert ${flashType == 'error' ? 'alert-error' : 'alert-success'}">
+            <c:out value="${flashMessage}" />
+        </div>
+    </c:if>
+    <c:if test="${not empty dbError}">
+        <div class="alert alert-error">
+            <c:out value="${dbError}" />
+        </div>
+    </c:if>
